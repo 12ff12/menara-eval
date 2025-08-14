@@ -1,0 +1,73 @@
+.classrooms-nav {
+    
+    height: 124px;
+    display: flex;
+    align-items: center; /* Center items vertically */
+    justify-content: space-evenly;
+}
+.betweenlinks {
+    background-color: #918062;
+}
+.classrooms-link-container {
+    width: 100%;
+    height: 100%;
+    position: relative; 
+    width: 94%;
+    margin-left: 3%;
+    margin-right: 3%;
+    border-bottom: 2px solid #918062;
+}
+
+.results-link-container {
+    height: 100%;
+    width: 94%;
+    position: relative; 
+    margin-left: 3%;
+    margin-right: 3%;
+    border-bottom: 2px solid #918062;
+}
+.classrooms-link {
+    color: #171717;
+    bottom: 30%;
+    right: 38%; 
+}
+.classrooms-link-active {
+    color: #A49672;
+    bottom: 30%;
+    right: 38%; 
+}
+.classrooms-link,.results-link {
+    padding: 0;
+    margin: 0;
+    font-family: glory;
+    font-weight: bold;
+    font-size: 36px;
+    text-decoration: none;
+    position: absolute;
+}
+.classrooms-link-active,.results-link-active {
+    padding: 0;
+    margin: 0;
+    font-family: glory;
+    font-weight: bold;
+    font-size: 36px;
+    text-decoration: none;
+    position: absolute;
+}
+.results-link {
+    color: #171717;
+    bottom: 30%;
+    right: 42%; 
+}
+.results-link-active {
+    color: #A49672;
+    bottom: 30%;
+    right: 42%; 
+}
+#line {
+    width: 2px; /* Set the width to a small value to make it thin */
+    height: 100px; /* Set the height to the desired length */
+    background-color:#918062; /* Set the color */
+    border: none; /* Remove any default border */
+    margin: 0 10px; /* Add some horizontal margin */
+}

@@ -1,0 +1,33 @@
+.trainer-test-container{
+    height:auto;
+    width: 85%;
+    z-index: 3;
+    position: absolute;
+    right: 7%;
+    background-color: #F1F1F1;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.trainer-test-header{
+  
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+}
+.trainer-test-exit-icon{
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin-right: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.trainer-test-title{
+    font-size: 64px;
+    font-weight: bold;
+    font-family: judson;
+    color: #6D6C6B;
+}

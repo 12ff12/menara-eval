@@ -1,0 +1,140 @@
+.available-test-detail-container {
+    width: calc(95% - 20px); /* Account for margins */
+    height: 111px;
+    background: linear-gradient(to right, rgba(164, 150, 114, 1) 52%, rgba(190, 190, 48, 1) 100%);
+    margin: 0 10px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Information Sections */
+  .available-test-info-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 15px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+  
+  .available-test-info-container h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  .available-test-value {
+    color: white;
+    margin-left: 8px;
+    font-weight: 600;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* Divider Lines */
+  .available-test-line {
+    width: 1px;
+    height: 60%;
+    background-color: rgba(145, 128, 98, 0.7);
+    border: none;
+    margin: 0 5px;
+  }
+  
+ 
+  
+  /* Enter Button Section */
+  .available-test-enter-button {
+    display: flex;
+    height: 100%;
+    width: 15%;
+    min-width: 100px;
+    position: relative;
+    margin-left: auto;
+    transition: all 0.3s ease;
+  }
+  
+  .available-test-button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-left: 1px solid rgba(145, 128, 98, 0.7);
+    background: none;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: bold;
+    transition-duration: .6s;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0;
+  }
+  .unavaiable-test-button{
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-left: 1px solid rgba(145, 128, 98, 0.7);
+    background: none;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: bold;
+    transition-duration: .6s;
+    opacity: 0.5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0;
+  }
+  
+  .available-test-button:hover {
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Border radius for right side */
+  .available-test-enter-button,
+  .available-test-button,
+  .unavailable-test-button {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .available-test-detail-container {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 15px 0;
+    }
+    
+    .available-test-info-container {
+      width: 100%;
+      padding: 8px 15px;
+      justify-content: flex-start;
+    }
+    
+    .available-test-line {
+      display: none;
+    }
+    
+    .available-test-enter-button {
+      width: 100%;
+      height: 60px;
+      margin-top: 10px;
+    }
+    
+    .available-test-button-line {
+      display: none;
+    }
+  }

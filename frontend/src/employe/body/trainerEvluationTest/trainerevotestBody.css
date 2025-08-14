@@ -1,0 +1,149 @@
+.trainer-test-body{
+   
+    width: 100%;
+    height: auto;
+}
+.trainer-test-categorie-title{
+    color :#122620;
+    font-size: 40px;
+    font-weight: bold;
+    
+   margin-left: 40px;
+    font-family: judson;
+}
+.trainer-test-categorie-container{
+
+  height:auto;
+  display: flex;
+  flex-direction: column;
+
+}
+.trainer-test-question-container{
+  margin-left: 150px;
+  height:auto;
+  width: auto;
+  display: flex;
+  align-items: center;
+ justify-content: left;
+}
+.trainer-test-checkbox:checked {
+    background-color: black;
+}
+.trainer-test-checkbox{
+    background-color: white;
+    border-radius: 20px;
+    height: 22px; /* changed from 30px to 22px */
+    width: 22px;  /* changed from 20px to 22px */
+    border: 2px solid black;
+}
+
+.trainer-checkbox-wrapper *,
+.trainer-checkbox-wrapper *:after,
+.trainer-checkbox-wrapper *:before {
+    box-sizing: border-box;
+}
+
+.trainer-checkbox-wrapper input {
+    position: absolute;
+    opacity: 0;
+}
+    
+.trainer-checkbox-wrapper input:checked + label svg path {
+    stroke-dashoffset: 0;
+}
+    
+.trainer-checkbox-wrapper input:focus + label {
+    transform: scale(1.03);
+}
+
+.trainer-checkbox-wrapper input + label {
+    display: block;
+    border: 2px solid #333;
+    width: 22px;  /* changed from var(--size) to 22px */
+    height: 22px; /* changed from var(--size) to 22px */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+    
+.trainer-checkbox-wrapper input + label:active {
+    transform: scale(1.05);
+    border-radius: 12px;
+}
+    
+.trainer-checkbox-wrapper input + label svg {
+    pointer-events: none;
+    padding: 5%;
+}
+
+.trainer-checkbox-wrapper input + label svg path {      
+    fill: none;     
+    stroke: #333;
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 101;
+    transition: all 250ms cubic-bezier(1,0,.37,.91);
+}
+.trainer-test-choice-container{
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-evenly;
+    cursor: pointer;
+}
+.trainer-test-question{
+    font-size: 20px;
+    color: #122620;
+    font-family: judson;
+    font-weight: bold;
+    width: 300px;
+}
+.trainer-test-choice{
+    font-size: 20px;
+    color: #616161;
+    font-family: jost;
+    position: relative;
+    top: -2px;
+}
+.trainer-test-allchoices-container{
+    display: flex;
+    justify-content: left;
+    width: auto;
+    gap: 50px;
+    overflow: hidden;
+}
+.trainer-test-textarea{
+    width: 90%;
+    margin-left: 5%;
+    height: 68px;
+    border: 2px solid #A49672;
+    border-radius: 6px;
+    padding-left: 20px;
+}
+.trainer-test-join-button{
+    margin-top: 100px;
+    margin-bottom: 50px;
+    width: 50%;
+    height: 70px;
+    background-color: white;
+    color: #4A4A4A;
+    border: 2px solid #A49672;
+    font-family: inter;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s;
+    border-radius: 5px;
+    margin-left: 25%;
+}
+.trainer-test-join-button:hover{
+    background-color: #A49672;
+    color: white;
+}
+.trainer-test-join-button:active{
+    opacity: 0.5;
+}

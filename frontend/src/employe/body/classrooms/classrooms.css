@@ -1,0 +1,18 @@
+.classrooms-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   justify-content: center;
+   margin-top: 30px;
+
+}
+.classrooms-list-container{
+    width: 90%;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+   
+}
+#joinclass{
+    display: none;
+}

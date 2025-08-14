@@ -1,0 +1,32 @@
+.auth-background{
+    display: flex;
+    flex-direction: column;
+   position: relative;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    background-color: #DBD2BD;
+}
+.auth-login{
+background-color: #F8F6F2
+;
+width: 40%;
+}
+.auth-container{
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+.auth-background-img{
+    width:60%;
+    border-radius: 8%;
+    position: absolute;
+    bottom: 4%;
+}
+.auth-logo{
+    position: absolute;
+    top: 9%;
+    margin-left: -5%;
+    height: auto;
+    width: auto;
+}

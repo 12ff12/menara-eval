@@ -1,0 +1,77 @@
+.header-employe{
+ background-color: white;
+ display: flex;
+ justify-content: left;
+ align-items: center;
+ height: 125px;
+ box-shadow: 0 4px 2px -2px gray;
+}
+.nav-employe{
+ display: flex;
+ justify-content: space-evenly;
+ align-items: center;
+ width: 40%;
+}
+.logout-employe{
+    margin-left: auto;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.meneara-logo{
+    margin-left: 40px;
+    width: 57px;
+    height: 53px;
+}
+.studentspace, .studentspace-active-link{
+    text-decoration: none;
+    color: rgba(163, 156, 153, 1);
+    font-size: 36px;
+    font-family: glory;
+   
+}
+.studentspace-active-link{
+    color: #BEBE30;
+}
+.account, .account-active-link{
+    text-decoration: none;
+    color: rgba(163, 156, 153, 1);
+    font-size: 36px;
+    font-family: glory;
+}
+.account-active-link{
+    color: #BEBE30;
+    border-bottom: 2px solid #BEBE30;
+}
+.notification-icon, .notification-icon-active-link{
+    position: relative;
+    top: 5px;
+    filter: invert(63%) sepia(6%) saturate(0%) hue-rotate(321deg) brightness(95%) contrast(85%);
+}
+.notification-icon-active-link{
+    filter: invert(75%) sepia(100%) saturate(500%) hue-rotate(1deg) brightness(105%) contrast(95%);
+    
+}
+.nav-studentspace-active-link{
+    
+    border-bottom: 2px solid #BEBE30;
+}
+.nav-studentspace, .nav-studentspace-active-link{
+    margin-left: 30px;
+    position: relative;
+}
+.notif-container{
+    position: absolute;
+    border-radius: 50%;
+    background-color:#BEBE30;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 6px;
+    right: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: white;
+}
