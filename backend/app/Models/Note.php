@@ -8,8 +8,10 @@ class Note extends Model
 {
     protected $fillable = [
         'test_id',
-        'member_id',
+        'room_id',
+        'employee_matricule',
         'score',
+        'is_passed',
         'date'
     ];
 
@@ -18,8 +20,8 @@ class Note extends Model
         return $this->belongsTo(Test::class);
     }
 
-    public function member()
+    public function employee()
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Employee::class);
     }
 }

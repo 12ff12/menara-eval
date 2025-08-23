@@ -15,6 +15,7 @@ const Classrooms = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [isnew, setisnew] = useState(false);
     const [searching, setsearching] = useState(false);
+    const joined = useSelector(state => state.trainerEvaluation.joined);
 
     const handlesearch = (searching) => {
         setsearching(searching);
@@ -50,7 +51,7 @@ const Classrooms = () => {
             console.error(err);
             setIsLoading(false);
         });
-    }, []);
+    }, [joined]);
  // crud css or bootstarp template data base full searchj donner reel elequent rolations
 
     return (

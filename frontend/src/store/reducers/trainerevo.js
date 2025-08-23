@@ -1,7 +1,8 @@
 
 const initialState = {
     visibility: false,
-    data: {},  
+    data: {}, 
+    joined: false 
 };
 
 export const trainerEvaluationReducer = (state = initialState, action) => {
@@ -22,10 +23,16 @@ export const trainerEvaluationReducer = (state = initialState, action) => {
                 ...state,
                 data: {},
             };
+        case 'LOAD_ROOM':
+            return {
+                ...state,
+                joined: !state.joined,
+            };
+         
         default:
             return state;
     }
-};
+}; 
 
 
 

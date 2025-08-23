@@ -80,7 +80,7 @@ export default function TestPage() {
   };
 
   const submitAnswers = async () => {
-    const matricule = localStorage.getItem('matricule');
+    ;
     const token = localStorage.getItem('token');
 
     const answersArr = questions.map((q) => {
@@ -103,7 +103,6 @@ export default function TestPage() {
         {
           test_id,
           classroom_id,
-          matricule,
           answers: answersArr,
         },
         {

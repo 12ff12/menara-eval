@@ -24,7 +24,6 @@ const Testslist = () => {
         .then(res => {
             settests(res.data.tests || []);
             setError('');
-            console.log("tests",res.data);
         })
         .catch(err => {
             if (err.response) {

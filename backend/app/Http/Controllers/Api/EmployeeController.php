@@ -13,8 +13,9 @@ use App\Models\TestClassroom;
 use App\Models\Test;
 use App\Models\TrueOrFalseQuestion;
 use App\Models\QcmQuestion;
+use App\Models\TrainerEvaluation;
 use Illuminate\Support\Facades\DB;
-
+use Exception;
 
 class EmployeeController extends Controller
 {
@@ -186,7 +187,7 @@ if ($notes->isEmpty()) {
             ->exists();
         if($ispassed){
             return response()->json([
-                'message' => 'Vous ne pouvez pas repasser un test déjà réussi',
+                'message' => 'Vous ne pouvez pas repasser un test',
                 'success' => false
             ], 404);
          }
@@ -254,7 +255,14 @@ function submitAnswers(Request $request)
             ], 400);
         }
     }
-
+    Note::create([
+        'employee_matricule' => $request->user()->matricule,
+        'test_id' => $request->test_id,
+        'room_id' => $request->classroom_id,
+        'score' => $note,
+        'is_passed' => true,
+    ]);
+    
     return response()->json([
         'note' => $note,
         'success' => true
@@ -269,5 +277,92 @@ public function logout(Request $request)
         'success' => true
     ]);
 }
+
+public function submitformateurtest(Request $request)
+{
+    // Validate request
+    $request->validate([
+        'answers' => 'required|array|size:15',
+        'answers.*.id' => 'required|integer',
+        'answers.*.data' => 'nullable|string',
+        'answers.*.points' => 'nullable|numeric',
+        'answers.*.categorie' => 'required|string',
+        'classroom_id' => 'required|integer|exists:classrooms,id',
+    ]);
+
+    $user = $request->user();
+    $classroom = Classroom::findOrFail($request->classroom_id);
+    $formateur = $classroom->creator_matricule;
+
+    try {
+        DB::transaction(function() use ($user, $request, $formateur) {
+            // Delete old evaluation if exists
+            TrainerEvaluation::where('employee_matricule', $user->matricule)
+                ->where('classroom_id', $request->classroom_id)
+                ->delete();
+
+            // Create new evaluation
+            TrainerEvaluation::create([
+                'employee_matricule' => $user->matricule,
+                'trainer_matricule' => $formateur,
+                'classroom_id' => $request->classroom_id,
+                'answers' => $request->answers,
+            ]);
+
+            // Add member only if not already joined
+            Member::firstOrCreate([
+                'employee_matricule' => $user->matricule,
+                'room_id' => $request->classroom_id,
+            ]);
+        });
+    } catch (Exception $e) {
+        \Log::error("Formateur test submission failed", [
+            'error' => $e->getMessage(),
+            'user_id' => $user->id,
+            'classroom_id' => $request->classroom_id,
+        ]);
+
+        return response()->json([
+            'message' => 'An error occurred while submitting the test.',
+            'success' => false
+        ], 500);
+    }
+
+    return response()->json([
+        'message' => 'Test submitted successfully',
+        'success' => true
+    ]);
+}
+
+public function quitclassroom(Request $request, $id)
+{
+    // Here $id = value from the URL
+    $user = $request->user();
+
+    // Validate
+    $validated = validator(['id' => $id], [
+        'id' => 'required|integer|exists:classrooms,id',
+    ])->validate();
+
+    // Find member
+    $member = Member::where('employee_matricule', $user->matricule)
+                   ->where('room_id', $id)
+                   ->first();
+
+    if (!$member) {
+        return response()->json([
+            'message' => 'You are not a member of this classroom',
+            'success' => false
+        ], 403);
+    }
+
+    $member->delete();
+
+    return response()->json([
+        'message' => 'Successfully left the classroom',
+        'success' => true
+    ]);
+}
+
 
 }

@@ -9,8 +9,12 @@ const Header = () => {
 
    
     const getLinkClass = (path, baseClass) => {
+        if (path === '/studentspace') {
+          return location.pathname === path ? `${baseClass}-active-link` : baseClass;
+        }
         return location.pathname.startsWith(path) ? `${baseClass}-active-link` : baseClass;
-    };
+      };
+      
 const logout = async () => {
     try {
         await axios.post('http://localhost:8000/api/logout', {
@@ -47,7 +51,7 @@ const logout = async () => {
                     <img src='/logo/notification.png' alt='notification logo' className={getLinkClass('/studentspace', 'notification-icon')}/>
                     <div className='notif-container'> 1</div>
                 </div>
-                <Link to="/account" className={getLinkClass('/account', 'account')}>Compte</Link>
+                <Link to="/studentspace/account" className={getLinkClass('/studentspace/account', 'account')}>Compte</Link>
             </nav>
             <img src="/logo/logout.png" className='logout-employe' alt="Déconnexion"  onClick={logout}/>
         </div>

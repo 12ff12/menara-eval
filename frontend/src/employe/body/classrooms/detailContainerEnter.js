@@ -1,10 +1,30 @@
 import React from 'react';
 import './detailContainerEnter.css';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { useDispatch } from 'react-redux';
+import { loadRoom } from '../../../store/actions/trainertevaluationtest';
 const DetailContainerEnter = ({id,name,trainer}) => {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const handleEnterButtonClick = () => {
         navigate(`/studentspace/classrooms/class/${id}`);
+    };
+    const handleQuitButtonClick = () => {
+        const sure = window.confirm(`Are you sure you want to quit classroom id ${id}?`);
+  
+        if (!sure) {
+          return;
+        }
+        axios.delete(`http://localhost:8000/api/quitclassroom/${id}`,{
+            headers:{
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            }
+        }).then(res => {
+            dispatch(loadRoom());
+        }).catch(err => {
+            console.error(err);
+        })
     };
 
     return (
@@ -23,9 +43,12 @@ const DetailContainerEnter = ({id,name,trainer}) => {
                 <h1>formation :</h1>
                 <h1 className='classroom-value'>{name}</h1>
             </div>
-            <div className='enter-button'>
-            <button className='classroom-button' style={{margin:"0",width:"100%"}} onClick={handleEnterButtonClick}>enter</button>
+
+            <div style={{width:"500px",display:"flex",marginLeft:"auto",flexDirection:"row",gap:"0px"}}>
+            <button className='class-enter-button'  onClick={handleEnterButtonClick}>entrer</button>
+            <button className='class-quit-button'  onClick={handleQuitButtonClick}>quitter</button>
             </div>
+            
         </div>
     );
 }

@@ -27,7 +27,7 @@ const DetailContainerJoin = ({id,name,trainer}) => {
                 <h1 className='classroom-value'>{name}</h1>
             </div>
             <div className='enter-button'>
-            <button className='classroom-button' style={{margin:"0",width:"100%"}} onClick={handleJoinButtonClick}>rejoindre</button>
+            <button className='class-enter-button' style={{margin:"0",width:"100%"}} onClick={handleJoinButtonClick}>rejoindre</button>
             </div>
         </div>
     );

@@ -12,8 +12,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        
+
+      
+        $middleware->alias([
+            // name => middleware class
+            'employeOnly' => \App\Http\Middleware\EmployemMiddleware::class,
+            
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
+

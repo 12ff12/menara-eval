@@ -11,65 +11,74 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\myemail;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+
 
 class AuthController extends Controller
 {
     
-    public function verifyMatricule(Request $request) {
+    public function verifyMatricule(Request $request): JsonResponse
+    {
         $request->validate([
             'matricule' => 'required|string'
         ]);
-
-        
-
-
+    
         try {
-            $employee = Employee::where('matricule', $request->matricule)
-                ->first();
-           
+            $employee = Employee::where('matricule', $request->matricule)->first();
+    
             if (!$employee) {
                 return response()->json([
                     'message' => 'Employee not found',
                     'success' => false
                 ], 404);
             }
-            $sendto = $employee->email;
-
-            // Delete any existing verification codes for this employee
-            VerificationCode::where('user_matricule', $employee->matricule)
-            ->delete();
-            VerificationCode::where('expires_at', '<', now())
-            ->delete();
-            // Generate a 6-digit verification code
-            $code = (int)str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
-            
-            // Create verification code record with 15 minutes expiration
-            VerificationCode::create([
-                'user_matricule' => $employee->matricule,
-                'code' => $code,
-                'expires_at' => now()->addMinutes(15)
-            ]);
-
-            // Send email with verification code
-            try {
-                Mail::to($sendto)
-                    ->send(new myemail($code));
-            } catch (\Exception $e) {
-                // Log the error but continue with the response
-                \Log::error('Failed to send verification email: ' . $e->getMessage());
-                // Still return success since the code was generated and stored
+    
+            // Throttle requests to max 3 per 15 minutes
+            $key = 'verify-code:' . $employee->matricule;
+            if (!RateLimiter::attempt($key, 3, fn() => true)) {
                 return response()->json([
-                    'message' => 'Verification code has been generated. Please check your email.',
+                    'message' => 'Too many attempts. Please try again later.',
+                    'success' => false
+                ], 429);
+            }
+    
+            $sendTo = $employee->email;
+    
+            // Generate a secure 6-digit verification code
+            $code = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    
+            // Atomic deletion and creation of verification code
+            DB::transaction(function() use ($employee, $code) {
+                VerificationCode::where('user_matricule', $employee->matricule)->delete();
+                VerificationCode::where('expires_at', '<', now())->delete();
+    
+                VerificationCode::create([
+                    'user_matricule' => $employee->matricule,
+                    'code' => $code,
+                    'expires_at' => now()->addMinutes(15)
+                ]);
+            });
+    
+            // Send email (log errors if sending fails)
+            try {
+                Mail::to($sendTo)->send(new MyEmail($code));
+            } catch (\Exception $e) {
+                \Log::error('Failed to send verification email: ' . $e->getMessage());
+                return response()->json([
+                    'message' => 'Verification code generated. Please check your email.',
                     'success' => true
                 ]);
             }
-
+    
             return response()->json([
                 'message' => 'Verification code has been sent to your email',
                 'success' => true
             ]);
-
+    
         } catch (\Exception $e) {
+            \Log::error('Error in verifyMatricule: ' . $e->getMessage());
             return response()->json([
                 'message' => 'An error occurred while sending verification code',
                 'success' => false

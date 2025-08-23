@@ -6,21 +6,31 @@ use Illuminate\Database\Eloquent\Model;
 
 class TrainerEvaluation extends Model
 {
+    protected $table = 'evaluate_trainer';
+    
     protected $fillable = [
-        'trainer_id',
-        'evaluator_id',
-        'score',
-        'comments',
-        'date'
+        'employee_matricule',
+        'trainer_matricule',
+        'classroom_id',
+        'answers'
     ];
+
+    protected $casts = [
+        'answers' => 'array'
+    ];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_matricule', 'matricule');
+    }
 
     public function trainer()
     {
-        return $this->belongsTo(Formateur::class, 'trainer_id');
+        return $this->belongsTo(Formateur::class, 'trainer_matricule', 'matricule');
     }
 
-    public function evaluator()
+    public function classroom()
     {
-        return $this->belongsTo(Member::class, 'evaluator_id');
+        return $this->belongsTo(Classroom::class);
     }
 }

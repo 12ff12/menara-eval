@@ -48,47 +48,60 @@
   }
 
   
-  /* Enter Button Section */
-  .enter-button {
-    display: flex;
-    height: 100%;
+  .class-enter-button{
     border: none;
     border-left: 1px solid rgba(145, 128, 98, 0.7);
-    position: re
-lative;
+    height: 110px;
+    width: 50%;
+    margin: none;
+    margin-right: -29px;
     margin-left: auto;
-    transition: all 0.3s ease;
-    padding: 0px;
-  }
-  
-  .classroom-button {
-    width: 100%;
-    height: 100%;
+    border: none;
     border-left: 1px solid rgba(145, 128, 98, 0.7);
     background: none;
     font-size: 1.5rem;
     color: white;
     font-weight: bold;
-    transition: all 0.3s ease;
+    transition-duration: 0.5s;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
+    padding: 0;
+    
+  }
+  .class-quit-button {
+   margin-left: auto;
+   width: 44%;
+   height: 110px;
+   
+    border: none;
+    border-left: 1px solid rgba(145, 128, 98, 0.7);
+    background: none;
+    font-size: 1.5rem;
+    color: red;
+    font-weight: bold;
+    transition-duration: 0.5s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 0;
   }
   
-  .classroom-button:hover {
+  .class-enter-button:hover {
     color: #333;
     background-color: rgba(255, 255, 255, 0.2);
   }
   
-  /* Border radius for right side */
-  .enter-button,
-  .classroom-button {
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
+  .class-quit-button:hover {
+    color: rgb(131, 36, 36);
+    background-color: rgba(255, 255, 255, 0.2);
   }
+  
+
+
+
   
   /* Responsive Adjustments */
   @media (max-width: 768px) {
@@ -108,10 +121,5 @@ lative;
       display: none;
     }
     
-    .enter-button {
-      width: 100%;
-      height: 60px;
-      margin-top: 10px;
-      padding: 0;
-    }
+  
   }

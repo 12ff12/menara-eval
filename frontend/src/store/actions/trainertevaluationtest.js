@@ -16,3 +16,7 @@ export const newroom = (room) => ({
 export const resetSearchRoom = () => ({
     type: 'TRAINER_EVALUATION_RESET',
 });
+
+export const loadRoom = () => ({
+    type: 'LOAD_ROOM',
+});

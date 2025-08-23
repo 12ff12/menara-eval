@@ -12,13 +12,12 @@ import Redirector from './components/loginRedirector';
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [role, setRole] = useState(localStorage.getItem('role'));
-  console.log("token",token)
   return (
     <Provider store={store}>
       <div className="App" style={{ height: '100%' }}>
         <Routes>
           <Route path="/studentspace/*" element={<Body />} />
-          <Route path="/account" element={<div> <Header/> account</div>} />
+          <Route path="/studentspace/account" element={<div> <Header/> account</div>} />
           <Route path="/test/:classroom_id/:test_id" element={<Thetest/>} />
           <Route path="/authentification" element={<Auth />} />
         </Routes>
